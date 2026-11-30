@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Upload Material | Capacity Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f6fa; color: #1c2940; }
+        .sidebar {
+            width: 250px; height: 100vh; position: fixed; background: #142442;
+            color: white; padding: 30px 20px; display: flex; flex-direction: column;
+        }
+        .brand { font-size: 20px; font-weight: 800; margin-bottom: 50px; padding-left: 10px; }
+        .brand span { color: #6c9cff; }
+        .nav-link {
+            display: block; text-decoration: none; color: #c3cee0;
+            padding: 12px 14px; margin-bottom: 6px; border-radius: 8px; font-size: 14px; transition: 0.2s;
+        }
+        .nav-link:hover { background: #263d63; color: white; }
+        .logout-form { margin-top: auto; }
+        .logout-btn {
+            width: 100%; padding: 13px; background: #263d63; color: white;
+            border: none; border-radius: 8px; font-size: 14px; cursor: pointer; font-family: inherit;
+        }
+        .main { margin-left: 250px; padding: 40px 50px; max-width: 850px; }
+        .topbar { margin-bottom: 6px; }
+        .topbar h1 { font-size: 25px; font-weight: 800; }
+        .breadcrumb { color: #8290a4; font-size: 13px; margin-bottom: 28px; }
+        .breadcrumb a { color: #315da0; text-decoration: none; }
+        .msgs { margin-bottom: 18px; }
+        .msg-error { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 9px; font-size: 13px; }
+        .form-card {
+            background: white; border-radius: 14px; border: 1px solid #e8edf5;
+            padding: 35px; box-shadow: 0 4px 20px rgba(20,35,65,0.04);
+        }
+        .form-card h2 { font-size: 20px; margin-bottom: 6px; }
+        .form-card .sub { color: #64748b; font-size: 13px; margin-bottom: 28px; }
+        .form-group { margin-bottom: 22px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 9px; }
+        input[type="text"] {
+            width: 100%; padding: 13px 14px; border: 1px solid #dce2ec;
+            border-radius: 8px; font-family: inherit; font-size: 14px; outline: none; transition: 0.2s;
+        }
+        input[type="text"]:focus { border-color: #4779dc; box-shadow: 0 0 0 3px rgba(71,121,220,0.1); }
+
+        .file-drop {
+            border: 2px dashed #bfdbfe; border-radius: 12px; padding: 35px;
+            text-align: center; cursor: pointer; transition: 0.2s; background: #f8fafc;
+        }
+        .file-drop:hover { border-color: #2563eb; background: #eff6ff; }
+        .file-drop input[type="file"] { display: none; }
+        .file-drop .icon { font-size: 36px; margin-bottom: 10px; }
+        .file-drop p { color: #64748b; font-size: 14px; }
+        .file-drop .file-name { color: #2563eb; font-weight: 600; font-size: 13px; margin-top: 8px; }
+        .hint { font-size: 12px; color: #94a3b8; margin-top: 8px; }
+
+        .form-actions { display: flex; gap: 12px; margin-top: 28px; padding-top: 22px; border-top: 1px solid #edf0f5; }
+        .btn-submit {
+            background: #16a34a; color: white; padding: 13px 24px;
+            border: none; border-radius: 8px; font-size: 14px; font-weight: 600;
+            cursor: pointer; font-family: inherit;
+        }
+        .btn-submit:hover { background: #15803d; }
+        .btn-cancel {
+            background: #f0f2f6; color: #526078; padding: 13px 24px;
+            border-radius: 8px; text-decoration: none; font-size: 14px; font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand">CAPACITY <span>CONNECT</span></div>
+    <a href="{% url 'instructor_dashboard' %}" class="nav-link">Dashboard</a>
+    <a href="{% url 'manage_course' course.id %}" class="nav-link">← Back to Course</a>
+    <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+</aside>
+
+<main class="main">
+    <div class="topbar"><h1>Upload Learning Material</h1></div>
+    <div class="breadcrumb">
+        <a href="{% url 'instructor_dashboard' %}">Dashboard</a> /
+        <a href="{% url 'manage_course' course.id %}">{{ course.title }}</a> / Upload Material
+    </div>
+
+    {% if messages %}
+        <div class="msgs">
+            {% for message in messages %}
+                <div class="msg-error">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="form-card">
+        <h2>Add Material to <em>{{ course.title }}</em></h2>
+        <p class="sub">Upload PDFs, slides, documents or any learning resources for your students.</p>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="title">Material Title</label>
+                <input type="text" id="title" name="title" placeholder="e.g. Week 1 Slides" required>
+            </div>
+            <div class="form-group">
+                <label>File</label>
+                <div class="file-drop" id="fileDrop" onclick="document.getElementById('fileInput').click()">
+                    <input type="file" id="fileInput" name="file" required onchange="showFileName(this)">
+                    <div class="icon">📄</div>
+                    <p>Click to browse or drag & drop a file here</p>
+                    <p class="hint">PDF, DOCX, PPTX, MP4, ZIP — max 50MB</p>
+                    <p class="file-name" id="fileName"></p>
+                </div>
+            </div>
+            <div class="form-actions">
+                <button type="submit" class="btn-submit">Upload Material</button>
+                <a href="{% url 'manage_course' course.id %}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</main>
+
+<script>
+    function showFileName(input) {
+        const name = input.files[0] ? input.files[0].name : '';
+        document.getElementById('fileName').textContent = name ? '📎 ' + name : '';
+    }
+
+    // Drag & Drop
+    const drop = document.getElementById('fileDrop');
+    drop.addEventListener('dragover', e => { e.preventDefault(); drop.style.borderColor = '#2563eb'; });
+    drop.addEventListener('dragleave', () => { drop.style.borderColor = '#bfdbfe'; });
+    drop.addEventListener('drop', e => {
+        e.preventDefault();
+        drop.style.borderColor = '#bfdbfe';
+        const fileInput = document.getElementById('fileInput');
+        fileInput.files = e.dataTransfer.files;
+        showFileName(fileInput);
+    });
+</script>
+</body>
+</html>

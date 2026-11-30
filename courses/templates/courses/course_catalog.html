@@ -1,0 +1,301 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Catalogue | Capacity Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fa;
+            color: #172033;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            background: #111c36;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .brand span { color: #60a5fa; }
+
+        .nav-link {
+            display: block;
+            color: #b9c3d8;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 9px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #26385f;
+            color: white;
+        }
+
+        .logout-form { margin-top: 25px; }
+
+        .logout-btn {
+            width: 100%;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            background: transparent;
+            font-family: inherit;
+        }
+
+        .logout-btn:hover { background: #8b3030; color: white; }
+
+        .main {
+            margin-left: 245px;
+            padding: 38px 45px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .topbar h1 { font-size: 25px; }
+
+        .user {
+            background: white;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #244b91, #3976d5);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .intro h2 { margin-bottom: 9px; font-size: 23px; }
+        .intro p { color: #e0eaff; font-size: 14px; }
+
+        .messages { margin-bottom: 20px; }
+
+        .message {
+            padding: 13px 16px;
+            border-radius: 9px;
+            background: #dcfce7;
+            color: #166534;
+            font-size: 13px;
+            margin-bottom: 8px;
+        }
+
+        .section-title { font-size: 19px; margin-bottom: 18px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+            gap: 20px;
+        }
+
+        .course-card {
+            background: white;
+            border: 1px solid #e7eaf0;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(20, 35, 65, 0.04);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .course-icon {
+            width: 46px;
+            height: 46px;
+            border-radius: 11px;
+            background: #eaf1ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            margin-bottom: 18px;
+        }
+
+        .course-card h3 { font-size: 17px; margin-bottom: 10px; }
+
+        .description {
+            color: #7b8496;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+            flex-grow: 1;
+        }
+
+        .meta {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .enroll-btn {
+            width: 100%;
+            border: none;
+            background: #2862bd;
+            color: white;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .enroll-btn:hover { background: #194b99; }
+
+        .empty {
+            background: white;
+            border: 1px dashed #cbd2df;
+            padding: 45px 20px;
+            border-radius: 14px;
+            text-align: center;
+            color: #7b8496;
+        }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .brand { margin-bottom: 20px; }
+
+            .main {
+                margin-left: 0;
+                padding: 25px 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .nav-link { display: inline-block; }
+
+            .logout-form { margin-top: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Capacity<span>Connect</span></div>
+
+    <a href="{% url 'learner_dashboard' %}" class="nav-link">
+        Dashboard
+    </a>
+
+    <a href="{% url 'course_catalog' %}" class="nav-link active">
+        Course Catalogue
+    </a>
+
+    <a href="{% url 'my_certificates' %}" class="nav-link">
+        My Certificates
+    </a>
+
+    <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="nav-link logout-btn">
+            Logout
+        </button>
+    </form>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <h1>Course Catalogue</h1>
+        <div class="user">{{ request.user.username }}</div>
+    </div>
+
+    <section class="intro">
+        <h2>Explore Learning Opportunities</h2>
+        <p>Discover courses, develop new skills and grow your capabilities.</p>
+    </section>
+
+    {% if messages %}
+        <div class="messages">
+            {% for message in messages %}
+                <div class="message">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <h2 class="section-title">Available Courses</h2>
+
+    {% if courses %}
+        <div class="grid">
+            {% for course in courses %}
+                <div class="course-card">
+
+                    <div class="course-icon">📚</div>
+
+                    <h3>{{ course.title }}</h3>
+
+                    <p class="description">
+                        {{ course.description }}
+                    </p>
+
+                    <p class="meta">
+                        Instructor: {{ course.instructor.username }}
+                    </p>
+
+                    <p class="meta">
+                        Duration: {{ course.duration }} hours
+                    </p>
+
+                    {% if course.id in enrolled_ids %}
+                        <div style="margin-top:15px; padding:10px 14px; background:#dcfce7; color:#15803d; border-radius:8px; font-size:13px; font-weight:600; text-align:center;">
+                            ✓ Already Enrolled
+                        </div>
+                        <a href="{% url 'learner_dashboard' %}" style="display:block; margin-top:8px; text-align:center; color:#2563eb; font-size:12px; text-decoration:none;">Go to Dashboard →</a>
+                    {% else %}
+                        <form method="post" action="{% url 'enroll_course' course.id %}">
+                            {% csrf_token %}
+                            <button type="submit" class="enroll-btn">
+                                Enroll in Course
+                            </button>
+                        </form>
+                    {% endif %}
+
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty">
+            <h3>No courses available</h3>
+            <p>There are currently no active courses to display.</p>
+        </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

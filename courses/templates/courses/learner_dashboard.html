@@ -1,0 +1,545 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Learning Dashboard | Capacity Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        .layout { display: flex; min-height: 100vh; }
+
+        .sidebar {
+            width: 250px;
+            background: #111827;
+            color: white;
+            padding: 28px 18px;
+            position: fixed;
+            height: 100vh;
+            left: 0;
+            top: 0;
+        }
+
+        .brand {
+            font-size: 22px;
+            font-weight: 800;
+            padding: 0 12px;
+            margin-bottom: 42px;
+        }
+
+        .brand span { color: #60a5fa; }
+
+        .nav-label {
+            color: #94a3b8;
+            font-size: 11px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            padding: 0 12px;
+            margin-bottom: 12px;
+        }
+
+        .nav-link {
+            display: block;
+            padding: 13px 14px;
+            color: #cbd5e1;
+            text-decoration: none;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            background: #263449;
+            color: white;
+        }
+
+        .logout-btn {
+            width: 100%;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            background: transparent;
+            font-family: inherit;
+        }
+
+        .logout-btn:hover {
+            background: #8b3030;
+            color: white;
+        }
+
+        .sidebar form { margin-top: 25px; }
+
+        .main {
+            margin-left: 250px;
+            width: calc(100% - 250px);
+            padding: 35px 42px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h1 { font-size: 26px; font-weight: 800; }
+
+        .topbar p {
+            color: #64748b;
+            font-size: 14px;
+            margin-top: 7px;
+        }
+
+        .profile {
+            background: white;
+            padding: 11px 17px;
+            border-radius: 10px;
+            border: 1px solid #e2e8f0;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #1e3a8a, #2563eb);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .welcome h2 { font-size: 23px; margin-bottom: 10px; }
+        .welcome p { color: #dbeafe; font-size: 14px; }
+
+        .section-title {
+            font-size: 19px;
+            font-weight: 700;
+            margin: 30px 0 18px;
+        }
+
+        .course-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid #e8edf5;
+            margin-bottom: 22px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+        }
+
+        .course-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 15px;
+            margin-bottom: 12px;
+        }
+
+        .course-header h3 { font-size: 18px; margin-bottom: 8px; }
+
+        .course-description {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 18px;
+        }
+
+        .status {
+            padding: 7px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .completed { background: #dcfce7; color: #15803d; }
+        .in-progress { background: #dbeafe; color: #1d4ed8; }
+
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 18px 0 9px;
+        }
+
+        .progress-track {
+            height: 9px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 20px;
+        }
+
+        .subsection {
+            margin-top: 25px;
+            padding-top: 20px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .subsection h4 { font-size: 15px; margin-bottom: 14px; }
+
+        .item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            background: #f8fafc;
+            border: 1px solid #edf0f5;
+            border-radius: 10px;
+            padding: 14px 16px;
+            margin-bottom: 10px;
+        }
+
+        .item strong { font-size: 13px; }
+
+        .item small {
+            display: block;
+            color: #64748b;
+            margin-top: 5px;
+            font-size: 12px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 9px 15px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover { background: #1d4ed8; }
+
+        .btn-light {
+            background: white;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        .btn-light:hover { background: #eff6ff; }
+
+        .empty {
+            color: #94a3b8;
+            font-size: 13px;
+            padding: 12px 0;
+        }
+
+        .empty-state {
+            background: white;
+            padding: 45px 25px;
+            text-align: center;
+            border-radius: 14px;
+            border: 1px solid #e8edf5;
+        }
+
+        .empty-state h3 { margin-bottom: 10px; }
+
+        .empty-state p {
+            color: #64748b;
+            margin-bottom: 18px;
+            font-size: 14px;
+        }
+
+        .progress-update-form {
+            margin-top: 16px;
+            padding-top: 16px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .progress-update-form label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .progress-update-form input[type=range] {
+            width: 100%;
+            accent-color: #2563eb;
+            margin-bottom: 10px;
+        }
+
+        .progress-update-form .range-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            color: #94a3b8;
+            margin-bottom: 10px;
+        }
+
+        .update-btn {
+            padding: 8px 16px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 7px;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .update-btn:hover { background: #1d4ed8; }
+
+        .msg-success {
+            background: #dcfce7;
+            color: #166534;
+            padding: 12px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+        .msg-info {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 12px 16px;
+            border-radius: 9px;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        @media (max-width: 850px) {
+            .sidebar { width: 200px; }
+            .main {
+                margin-left: 200px;
+                width: calc(100% - 200px);
+                padding: 25px 20px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .layout { display: block; }
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+                padding: 18px;
+            }
+            .brand { margin-bottom: 18px; }
+            .nav-label { display: none; }
+            .nav-link {
+                display: inline-block;
+                margin: 3px;
+                padding: 10px;
+            }
+            .sidebar form { margin-top: 10px; }
+            .main {
+                margin: 0;
+                width: 100%;
+                padding: 22px 15px;
+            }
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+            .course-header, .item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">Capacity<span>Connect</span></div>
+
+        <div class="nav-label">Learning Menu</div>
+
+        <a href="{% url 'learner_dashboard' %}" class="nav-link active">
+            Dashboard
+        </a>
+
+        <a href="{% url 'course_catalog' %}" class="nav-link">
+            Course Catalogue
+        </a>
+
+        <a href="{% url 'my_certificates' %}" class="nav-link">
+            My Certificates
+        </a>
+
+        <form method="post" action="{% url 'logout' %}">
+            {% csrf_token %}
+            <button type="submit" class="nav-link logout-btn">
+                Logout
+            </button>
+        </form>
+    </aside>
+
+    <main class="main">
+
+        <div class="topbar">
+            <div>
+                <h1>My Learning Dashboard</h1>
+                <p>Track your learning journey and build new skills.</p>
+            </div>
+
+            <div class="profile">{{ request.user.username }}</div>
+        </div>
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="{% if message.tags == 'error' %}msg-error{% elif message.tags == 'info' %}msg-info{% else %}msg-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+
+        <section class="welcome">
+            <h2>Welcome back, {{ request.user.first_name|default:request.user.username }}!</h2>
+            <p>Continue learning, attempt quizzes and monitor your progress.</p>
+        </section>
+
+        <h2 class="section-title">My Enrolled Courses</h2>
+
+        {% for enrollment in enrollments %}
+            <section class="course-card">
+
+                <div class="course-header">
+                    <div>
+                        <h3>{{ enrollment.course.title }}</h3>
+                        <p class="course-description">
+                            {{ enrollment.course.description }}
+                        </p>
+                    </div>
+
+                    {% if enrollment.progress >= 100 %}
+                        <span class="status completed">Completed</span>
+                    {% else %}
+                        <span class="status in-progress">In Progress</span>
+                    {% endif %}
+                </div>
+
+                <div class="progress-info">
+                    <span>Learning Progress</span>
+                    <span>{{ enrollment.progress }}%</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-fill" data-progress="{{ enrollment.progress }}"></div>
+                </div>
+
+                <p style="color:#64748b; font-size:12px; margin-top:9px;">
+                    Duration: {{ enrollment.course.duration }} hours
+                </p>
+
+                <div class="subsection">
+                    <h4>Available Quizzes</h4>
+
+                    {% for quiz in enrollment.course.quizzes.all %}
+                        <div class="item">
+                            <div>
+                                <strong>{{ quiz.title }}</strong>
+                                <small>Total Marks: {{ quiz.total_marks }}</small>
+                            </div>
+
+                            <a href="{% url 'take_quiz' quiz.id %}" class="btn">
+                                Attempt Quiz
+                            </a>
+                        </div>
+                    {% empty %}
+                        <p class="empty">No quizzes available for this course.</p>
+                    {% endfor %}
+                </div>
+
+                <div class="subsection">
+                    <h4>Learning Materials</h4>
+
+                    {% for material in enrollment.course.materials.all %}
+                        <div class="item">
+                            <div>
+                                <strong>{{ material.title }}</strong>
+                                <small>Course learning resource</small>
+                            </div>
+
+                            <a href="{{ material.file.url }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               class="btn btn-light">
+                                View / Download
+                            </a>
+                        </div>
+                    {% empty %}
+                        <p class="empty">No materials uploaded yet.</p>
+                    {% endfor %}
+                </div>
+
+                {% if enrollment.progress < 100 %}
+                    <div class="progress-update-form">
+                        <form method="post" action="{% url 'update_progress' enrollment.id %}">
+                            {% csrf_token %}
+                            <label for="prog_{{ enrollment.id }}">Update Your Progress</label>
+                            <input
+                                type="range"
+                                id="prog_{{ enrollment.id }}"
+                                name="progress"
+                                min="{{ enrollment.progress }}"
+                                max="100"
+                                value="{{ enrollment.progress }}"
+                                oninput="document.getElementById('val_{{ enrollment.id }}').textContent = this.value + '%'"
+                            >
+                            <div class="range-labels">
+                                <span>{{ enrollment.progress }}% (current)</span>
+                                <span id="val_{{ enrollment.id }}">{{ enrollment.progress }}%</span>
+                                <span>100%</span>
+                            </div>
+                            <button type="submit" class="update-btn">Save Progress</button>
+                        </form>
+                    </div>
+                {% endif %}
+
+                {% if enrollment.progress >= 100 %}
+                    <div class="subsection">
+                        <a href="{% url 'view_certificate' enrollment.id %}" class="btn">
+                            🏆 View Course Certificate
+                        </a>
+                    </div>
+                {% endif %}
+
+            </section>
+
+        {% empty %}
+            <div class="empty-state">
+                <h3>No Courses Yet</h3>
+                <p>You haven't enrolled in any courses. Explore the catalogue to get started.</p>
+                <a href="{% url 'course_catalog' %}" class="btn">
+                    Explore Courses
+                </a>
+            </div>
+        {% endfor %}
+
+    </main>
+</div>
+
+<script>
+    document.querySelectorAll('.progress-fill').forEach(bar => {
+        const progress = Number(bar.dataset.progress) || 0;
+        bar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+    });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,228 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Capacity Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            background: #f4f6fa;
+            color: #17233c;
+        }
+
+        .left-panel {
+            width: 52%;
+            background: #101e3a;
+            color: white;
+            padding: 75px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .brand {
+            font-size: 25px;
+            font-weight: 800;
+            margin-bottom: 65px;
+        }
+
+        .brand span {
+            color: #6c9cff;
+        }
+
+        .left-panel h1 {
+            font-size: 44px;
+            line-height: 1.2;
+            margin-bottom: 22px;
+        }
+
+        .left-panel p {
+            color: #b7c4dc;
+            line-height: 1.8;
+            max-width: 460px;
+            font-size: 16px;
+        }
+
+        .right-panel {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 420px;
+            background: white;
+            padding: 42px;
+            border-radius: 16px;
+            box-shadow: 0 12px 45px rgba(20, 35, 65, 0.07);
+        }
+
+        .login-card h2 {
+            font-size: 27px;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #7b8495;
+            font-size: 14px;
+            margin-bottom: 32px;
+        }
+
+        .login-card p {
+            margin-bottom: 20px;
+        }
+
+        .login-card label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 9px;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #dce1eb;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .login-card input:focus {
+            border-color: #4779dc;
+            box-shadow: 0 0 0 3px rgba(71, 121, 220, 0.12);
+        }
+
+        .login-card button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            background: #244b91;
+            color: white;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .login-card button:hover {
+            background: #193a75;
+        }
+
+        .error {
+            background: #fff0f0;
+            color: #c0392b;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 25px;
+            font-size: 12px;
+            color: #929aaa;
+        }
+
+        @media (max-width: 800px) {
+            .left-panel {
+                display: none;
+            }
+
+            .right-panel {
+                min-height: 100vh;
+                padding: 20px;
+            }
+
+            .login-card {
+                padding: 30px 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section class="left-panel">
+        <div class="brand">CAPACITY <span>CONNECT</span></div>
+
+        <h1>Learn. Grow.<br>Build Your Future.</h1>
+
+        <p>
+            Your learning journey starts here.
+            Access courses, explore learning materials,
+            take assessments and track your progress
+            through one integrated platform.
+        </p>
+    </section>
+
+    <section class="right-panel">
+        <div class="login-card">
+
+            <h2>Welcome back</h2>
+            <p class="subtitle">Sign in to access your learning dashboard.</p>
+
+            {% if form.errors %}
+                <div class="error">
+                    Invalid username or password. Please try again.
+                </div>
+            {% endif %}
+
+            <form method="post" action="{% url 'login' %}">
+                {% csrf_token %}
+
+                <p>
+                    <label for="id_username">Username</label>
+                    <input
+                        type="text"
+                        name="username"
+                        id="id_username"
+                        placeholder="Enter your username"
+                        required
+                        autofocus
+                    >
+                </p>
+
+                <p>
+                    <label for="id_password">Password</label>
+                    <input
+                        type="password"
+                        name="password"
+                        id="id_password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </p>
+
+                <button type="submit">Sign In</button>
+            </form>
+
+            <div class="footer">
+                © 2026 Capacity Connect. All rights reserved.
+            </div>
+
+        </div>
+    </section>
+
+</body>
+</html>

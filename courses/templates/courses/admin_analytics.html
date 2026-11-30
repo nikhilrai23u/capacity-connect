@@ -1,0 +1,441 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Capacity Connect | Admin Dashboard</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Inter, Arial, sans-serif;
+            background: #f5f7fb;
+            color: #172033;
+        }
+
+        .layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 250px;
+            background: #172554;
+            color: white;
+            padding: 30px 20px;
+            flex-shrink: 0;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .nav-label {
+            color: #94a3b8;
+            font-size: 11px;
+            letter-spacing: 1.5px;
+            margin: 25px 10px 12px;
+        }
+
+        .nav a {
+            display: block;
+            text-decoration: none;
+            color: #cbd5e1;
+            padding: 13px 14px;
+            border-radius: 9px;
+            margin-bottom: 7px;
+            font-size: 14px;
+        }
+
+        .nav a.active,
+        .nav a:hover {
+            background: #2563eb;
+            color: white;
+        }
+
+        .main {
+            flex: 1;
+            padding: 35px;
+            min-width: 0;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+            gap: 15px;
+        }
+
+        .topbar h1 {
+            font-size: 27px;
+            margin-bottom: 7px;
+        }
+
+        .muted {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .admin-tag {
+            background: #dbeafe;
+            color: #1d4ed8;
+            padding: 10px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .welcome {
+            background: linear-gradient(120deg, #1e40af, #3b82f6);
+            color: white;
+            border-radius: 16px;
+            padding: 28px;
+            margin-bottom: 28px;
+        }
+
+        .welcome h2 {
+            font-size: 23px;
+            margin-bottom: 9px;
+        }
+
+        .welcome p {
+            color: #dbeafe;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin: 28px 0 17px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 17px;
+        }
+
+        .stat-card {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 13px;
+            padding: 21px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .03);
+        }
+
+        .stat-label {
+            color: #64748b;
+            font-size: 13px;
+            margin-bottom: 15px;
+        }
+
+        .stat-value {
+            font-size: 29px;
+            font-weight: 800;
+            margin-bottom: 7px;
+        }
+
+        .stat-note {
+            color: #94a3b8;
+            font-size: 12px;
+        }
+
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 20px;
+            margin-top: 25px;
+        }
+
+        .panel {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 14px;
+            padding: 23px;
+            min-width: 0;
+        }
+
+        .panel h3 {
+            font-size: 17px;
+            margin-bottom: 22px;
+        }
+
+        .progress-number {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .progress-track {
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 20px;
+            overflow: hidden;
+            margin: 17px 0;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #2563eb;
+            border-radius: 20px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        th {
+            text-align: left;
+            color: #64748b;
+            font-weight: 600;
+            padding: 12px 9px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        td {
+            padding: 15px 9px;
+            border-bottom: 1px solid #f1f5f9;
+        }
+
+        .status {
+            background: #dcfce7;
+            color: #15803d;
+            border-radius: 20px;
+            padding: 5px 9px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .footer {
+            margin-top: 30px;
+            color: #94a3b8;
+            font-size: 12px;
+            text-align: center;
+        }
+
+        @media(max-width: 1050px) {
+            .stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .bottom-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media(max-width: 650px) {
+            .layout {
+                display: block;
+            }
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+            .brand {
+                margin-bottom: 15px;
+            }
+            .nav-label {
+                display: none;
+            }
+            .nav {
+                display: flex;
+                gap: 7px;
+                overflow-x: auto;
+            }
+            .nav a {
+                white-space: nowrap;
+            }
+            .main {
+                padding: 20px 15px;
+            }
+            .stats {
+                gap: 10px;
+            }
+            .stat-card {
+                padding: 15px;
+            }
+            .stat-value {
+                font-size: 24px;
+            }
+            .topbar h1 {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="layout">
+
+    <aside class="sidebar">
+        <div class="brand">CAPACITY<span> CONNECT</span></div>
+
+        <div class="nav-label">MAIN MENU</div>
+
+        <nav class="nav">
+            <a href="{% url 'admin_analytics' %}" class="active">▦ Dashboard</a>
+            <a href="{% url 'course_catalog' %}">▤ Courses</a>
+            <a href="/admin/">⚙ Administration</a>
+            <a href="{% url 'my_certificates' %}">♧ Certificates</a>
+        </nav>
+
+        <div class="nav-label">ACCOUNT</div>
+
+        <nav class="nav">
+            <a href="/admin/">Manage Platform</a>
+        </nav>
+    </aside>
+
+    <main class="main">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard Overview</h1>
+                <p class="muted">Monitor your learning platform performance.</p>
+            </div>
+
+            <div class="admin-tag">ADMIN PANEL</div>
+        </header>
+
+        <section class="welcome">
+            <h2>Welcome to Capacity Connect 👋</h2>
+            <p>Your centralized training and capacity-building management platform.</p>
+        </section>
+
+        <h2 class="section-title">Platform Statistics</h2>
+
+        <section class="stats">
+
+            <div class="stat-card">
+                <p class="stat-label">Total Learners</p>
+                <div class="stat-value">{{ total_learners }}</div>
+                <p class="stat-note">Registered learner profiles</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Instructors</p>
+                <div class="stat-value">{{ total_instructors }}</div>
+                <p class="stat-note">Training professionals</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Total Courses</p>
+                <div class="stat-value">{{ total_courses }}</div>
+                <p class="stat-note">{{ active_courses }} currently active</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Enrollments</p>
+                <div class="stat-value">{{ total_enrollments }}</div>
+                <p class="stat-note">Total course registrations</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Completed Courses</p>
+                <div class="stat-value">{{ completed_courses }}</div>
+                <p class="stat-note">Courses reaching 100% progress</p>
+            </div>
+
+            <div class="stat-card">
+                <p class="stat-label">Average Progress</p>
+                <div class="stat-value">{{ average_progress }}%</div>
+                <p class="stat-note">Across all enrollments</p>
+            </div>
+
+        </section>
+
+        <section class="bottom-grid">
+
+            <div class="panel">
+                <h3>Learning Performance</h3>
+
+                <div class="progress-number">{{ average_progress }}%</div>
+                <p class="muted">Average learner progress</p>
+
+                <div class="progress-track">
+    <div class="progress-fill"
+         data-progress="{{ average_progress }}">
+    </div>
+</div>
+
+<script>
+    document.querySelectorAll('.progress-fill').forEach(bar => {
+        const progress = Number(bar.dataset.progress) || 0;
+        bar.style.width = Math.min(100, Math.max(0, progress)) + '%';
+    });
+</script>
+
+                <p class="muted">
+                    {{ completed_courses }} completed enrollments
+                    out of {{ total_enrollments }} total enrollments.
+                </p>
+            </div>
+
+            <div class="panel">
+                <h3>Recent Enrollments</h3>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Learner</th>
+                                <th>Course</th>
+                                <th>Progress</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            {% for enrollment in recent_enrollments %}
+                            <tr>
+                                <td>{{ enrollment.learner.username }}</td>
+                                <td>{{ enrollment.course.title }}</td>
+                                <td>{{ enrollment.progress }}%</td>
+                                <td>
+                                    {% if enrollment.completed %}
+                                        <span class="status">Completed</span>
+                                    {% else %}
+                                        <span class="muted">In Progress</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="4">No enrollments yet.</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+        </section>
+
+        <div class="footer">
+            © 2026 Capacity Connect · Learning and Development Portal
+        </div>
+
+    </main>
+</div>
+
+</body>
+</html>

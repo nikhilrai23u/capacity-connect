@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Certificates | Capacity Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fa;
+            color: #172033;
+        }
+
+        .sidebar {
+            width: 245px;
+            height: 100vh;
+            position: fixed;
+            background: #111c36;
+            color: white;
+            padding: 30px 20px;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 45px;
+        }
+
+        .brand span { color: #60a5fa; }
+
+        .nav-link {
+            display: block;
+            color: #b9c3d8;
+            text-decoration: none;
+            padding: 13px 15px;
+            border-radius: 9px;
+            margin-bottom: 9px;
+            font-size: 14px;
+            transition: 0.2s;
+        }
+
+        .nav-link.active, .nav-link:hover {
+            background: #26385f;
+            color: white;
+        }
+
+        .logout-form { margin-top: 25px; }
+
+        .logout-btn {
+            width: 100%;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            background: transparent;
+            font-family: inherit;
+        }
+
+        .logout-btn:hover { background: #8b3030; color: white; }
+
+        .main {
+            margin-left: 245px;
+            padding: 38px 45px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .topbar h1 { font-size: 25px; }
+
+        .user {
+            background: white;
+            padding: 11px 17px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .intro {
+            background: linear-gradient(120deg, #244b91, #3976d5);
+            color: white;
+            padding: 30px;
+            border-radius: 16px;
+            margin-bottom: 30px;
+        }
+
+        .intro h2 { margin-bottom: 9px; font-size: 23px; }
+        .intro p { color: #e0eaff; font-size: 14px; }
+
+        .section-title { font-size: 19px; margin-bottom: 18px; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .certificate-card {
+            background: white;
+            border: 1px solid #e7eaf0;
+            border-radius: 14px;
+            padding: 24px;
+            box-shadow: 0 4px 15px rgba(20, 35, 65, 0.04);
+        }
+
+        .icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: #fff4d8;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            margin-bottom: 18px;
+        }
+
+        .certificate-card h3 { margin-bottom: 9px; font-size: 17px; }
+
+        .meta {
+            color: #7b8496;
+            font-size: 12px;
+            margin: 7px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .view-btn {
+            display: inline-block;
+            margin-top: 17px;
+            padding: 11px 17px;
+            background: #2862bd;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .view-btn:hover { background: #194b99; }
+
+        .empty {
+            background: white;
+            border: 1px dashed #cbd2df;
+            padding: 45px 20px;
+            border-radius: 14px;
+            text-align: center;
+            color: #7b8496;
+        }
+
+        .empty h3 { color: #27334a; margin: 12px 0; }
+
+        @media (max-width: 750px) {
+            .sidebar {
+                position: static;
+                width: 100%;
+                height: auto;
+            }
+
+            .brand { margin-bottom: 20px; }
+
+            .main {
+                margin-left: 0;
+                padding: 25px 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            .nav-link { display: inline-block; }
+            .logout-form { margin-top: 10px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+    <div class="brand">Capacity<span>Connect</span></div>
+
+    <a href="{% url 'learner_dashboard' %}" class="nav-link">
+        Dashboard
+    </a>
+
+    <a href="{% url 'course_catalog' %}" class="nav-link">
+        Course Catalogue
+    </a>
+
+    <a href="{% url 'my_certificates' %}" class="nav-link active">
+        My Certificates
+    </a>
+
+    <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="nav-link logout-btn">
+            Logout
+        </button>
+    </form>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <h1>My Certificates</h1>
+        <div class="user">{{ request.user.username }}</div>
+    </div>
+
+    <section class="intro">
+        <h2>Your Achievements</h2>
+        <p>View and access certificates earned through your learning journey.</p>
+    </section>
+
+    <h2 class="section-title">Earned Certificates</h2>
+
+    {% if certificates %}
+        <div class="grid">
+            {% for certificate in certificates %}
+                <div class="certificate-card">
+                    <div class="icon">🏆</div>
+
+                    <h3>{{ certificate.enrollment.course.title }}</h3>
+
+                    <p class="meta">
+                        Issued on: {{ certificate.issued_at|date:"d M Y" }}
+                    </p>
+
+                    <p class="meta">
+                        Certificate ID: {{ certificate.certificate_id }}
+                    </p>
+
+                    <a href="{% url 'view_certificate' certificate.enrollment.id %}"
+                       class="view-btn">
+                        View Certificate →
+                    </a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty">
+            <div style="font-size: 38px;">🎓</div>
+            <h3>No certificates yet</h3>
+            <p>Complete a course and reach 100% progress to earn your certificate.</p>
+
+            <a href="{% url 'course_catalog' %}" class="view-btn">
+                Explore Courses
+            </a>
+        </div>
+    {% endif %}
+
+</main>
+
+</body>
+</html>

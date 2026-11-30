@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manage {{ course.title }} | Capacity Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f6fa; color: #1c2940; }
+
+        .sidebar {
+            width: 250px; height: 100vh; position: fixed; top: 0; left: 0;
+            background: #142442; color: white; padding: 30px 20px;
+            display: flex; flex-direction: column;
+        }
+        .brand { font-size: 20px; font-weight: 800; margin-bottom: 50px; padding-left: 10px; }
+        .brand span { color: #6c9cff; }
+        .nav-label { color: #8293b0; font-size: 11px; font-weight: 700; letter-spacing: 1.2px; margin: 0 10px 15px; }
+        .nav-link {
+            display: block; text-decoration: none; color: #c3cee0;
+            padding: 12px 14px; margin-bottom: 6px; border-radius: 8px; font-size: 14px; transition: 0.2s;
+        }
+        .nav-link:hover, .nav-link.active { background: #263d63; color: white; }
+        .logout-form { margin-top: auto; }
+        .logout-btn {
+            width: 100%; padding: 13px; background: #263d63; color: white;
+            border: none; border-radius: 8px; font-size: 14px; font-weight: 600;
+            cursor: pointer; font-family: inherit;
+        }
+        .logout-btn:hover { background: #354f78; }
+
+        .main { margin-left: 250px; padding: 35px 45px; }
+
+        .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+        .topbar h1 { font-size: 24px; font-weight: 800; }
+        .breadcrumb { color: #8290a4; font-size: 13px; margin-bottom: 28px; }
+        .breadcrumb a { color: #315da0; text-decoration: none; }
+
+        .msgs { margin-bottom: 18px; }
+        .msg-success {
+            background: #dcfce7; color: #166534; padding: 12px 16px;
+            border-radius: 9px; font-size: 13px; margin-bottom: 8px;
+        }
+        .msg-error {
+            background: #fee2e2; color: #991b1b; padding: 12px 16px;
+            border-radius: 9px; font-size: 13px; margin-bottom: 8px;
+        }
+
+        .section-heading {
+            display: flex; justify-content: space-between; align-items: center;
+            margin: 30px 0 16px;
+        }
+        .section-heading h2 { font-size: 17px; }
+
+        .btn {
+            display: inline-block; padding: 10px 18px; background: #244b91;
+            color: white; text-decoration: none; border-radius: 8px;
+            font-size: 13px; font-weight: 600; border: none; cursor: pointer; font-family: inherit;
+        }
+        .btn:hover { background: #193a75; }
+        .btn-sm { padding: 7px 13px; font-size: 12px; }
+        .btn-green { background: #16a34a; }
+        .btn-green:hover { background: #15803d; }
+        .btn-outline {
+            background: white; color: #244b91; border: 1px solid #bfdbfe;
+        }
+        .btn-outline:hover { background: #eff6ff; }
+
+        .card {
+            background: white; border-radius: 13px;
+            border: 1px solid #e8edf5; padding: 22px 26px;
+            box-shadow: 0 3px 12px rgba(20,35,65,0.03); margin-bottom: 14px;
+        }
+        .card h3 { font-size: 16px; margin-bottom: 6px; }
+        .card p { color: #64748b; font-size: 13px; line-height: 1.6; }
+
+        .quiz-card { border-left: 4px solid #2563eb; }
+        .material-card { border-left: 4px solid #16a34a; }
+
+        .quiz-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+        .meta { color: #94a3b8; font-size: 12px; margin-top: 5px; }
+
+        .question-list { margin-top: 14px; padding-left: 0; list-style: none; }
+        .question-item {
+            background: #f8fafc; border: 1px solid #edf0f5;
+            border-radius: 8px; padding: 10px 14px; margin-bottom: 8px;
+            font-size: 13px; color: #334155;
+        }
+        .q-num { color: #2563eb; font-weight: 700; margin-right: 8px; }
+
+        .student-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+        .student-table th {
+            background: #f1f5f9; padding: 11px 14px; text-align: left;
+            font-weight: 600; border-bottom: 1px solid #e2e8f0;
+        }
+        .student-table td { padding: 11px 14px; border-bottom: 1px solid #f0f4f8; }
+        .student-table tr:last-child td { border-bottom: none; }
+
+        .progress-bar {
+            height: 7px; background: #e2e8f0; border-radius: 20px; overflow: hidden; min-width: 100px;
+        }
+        .progress-fill { height: 100%; background: #2563eb; border-radius: 20px; }
+
+        .badge {
+            display: inline-block; padding: 4px 10px; border-radius: 20px;
+            font-size: 11px; font-weight: 700;
+        }
+        .badge-done { background: #dcfce7; color: #15803d; }
+        .badge-wip { background: #dbeafe; color: #1d4ed8; }
+
+        .empty { color: #94a3b8; font-size: 13px; padding: 10px 0; }
+
+        @media (max-width: 900px) {
+            .sidebar { width: 210px; }
+            .main { margin-left: 210px; padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<aside class="sidebar">
+    <div class="brand">CAPACITY <span>CONNECT</span></div>
+    <div class="nav-label">INSTRUCTOR MENU</div>
+    <a href="{% url 'instructor_dashboard' %}" class="nav-link active">Dashboard</a>
+    <a href="{% url 'create_course' %}" class="nav-link">Create Course</a>
+    <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <h1>{{ course.title }}</h1>
+        <a href="{% url 'instructor_dashboard' %}" class="btn btn-outline">← Back to Dashboard</a>
+    </div>
+    <div class="breadcrumb">
+        <a href="{% url 'instructor_dashboard' %}">Dashboard</a> / Manage Course
+    </div>
+
+    {% if messages %}
+        <div class="msgs">
+            {% for message in messages %}
+                <div class="{% if message.tags == 'error' %}msg-error{% else %}msg-success{% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- Quizzes Section -->
+    <div class="section-heading">
+        <h2>📋 Quizzes ({{ quizzes|length }})</h2>
+        <a href="{% url 'create_quiz' course.id %}" class="btn btn-sm">+ Add Quiz</a>
+    </div>
+
+    {% for quiz in quizzes %}
+        <div class="card quiz-card">
+            <div class="quiz-header">
+                <div>
+                    <h3>{{ quiz.title }}</h3>
+                    <p class="meta">Total Marks: {{ quiz.total_marks }} &nbsp;|&nbsp; Questions: {{ quiz.questions.count }}</p>
+                </div>
+                <a href="{% url 'add_question' quiz.id %}" class="btn btn-sm">+ Add Question</a>
+            </div>
+            {% if quiz.questions.all %}
+                <ul class="question-list">
+                    {% for q in quiz.questions.all %}
+                        <li class="question-item">
+                            <span class="q-num">Q{{ forloop.counter }}.</span>
+                            {{ q.question_text|truncatechars:90 }}
+                            <span style="color:#94a3b8; margin-left:8px;">(Ans: {{ q.correct_answer }})</span>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p class="empty" style="margin-top:12px;">No questions yet. <a href="{% url 'add_question' quiz.id %}" style="color:#2563eb;">Add one →</a></p>
+            {% endif %}
+        </div>
+    {% empty %}
+        <div class="card">
+            <p class="empty">No quizzes yet. Click "+ Add Quiz" to create one.</p>
+        </div>
+    {% endfor %}
+
+    <!-- Materials Section -->
+    <div class="section-heading">
+        <h2>📁 Learning Materials ({{ materials|length }})</h2>
+        <a href="{% url 'upload_material' course.id %}" class="btn btn-sm btn-green">+ Upload Material</a>
+    </div>
+
+    {% for material in materials %}
+        <div class="card material-card">
+            <div class="quiz-header">
+                <div>
+                    <h3>{{ material.title }}</h3>
+                    <p class="meta">Uploaded: {{ material.uploaded_at|date:"d M Y" }}</p>
+                </div>
+                <a href="{{ material.file.url }}" target="_blank" rel="noopener" class="btn btn-sm btn-outline">View File</a>
+            </div>
+        </div>
+    {% empty %}
+        <div class="card">
+            <p class="empty">No materials uploaded yet.</p>
+        </div>
+    {% endfor %}
+
+    <!-- Enrolled Students Section -->
+    <div class="section-heading">
+        <h2>👥 Enrolled Students ({{ enrollments|length }})</h2>
+    </div>
+
+    {% if enrollments %}
+        <div class="card" style="padding:0; overflow:hidden;">
+            <table class="student-table">
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Enrolled On</th>
+                        <th>Progress</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for e in enrollments %}
+                        <tr>
+                            <td><strong>{{ e.learner.username }}</strong></td>
+                            <td>{{ e.enrolled_at|date:"d M Y" }}</td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width:{{ e.progress }}%;"></div>
+                                    </div>
+                                    <span style="font-size:12px; color:#475569;">{{ e.progress }}%</span>
+                                </div>
+                            </td>
+                            <td>
+                                {% if e.progress >= 100 %}
+                                    <span class="badge badge-done">Completed</span>
+                                {% else %}
+                                    <span class="badge badge-wip">In Progress</span>
+                                {% endif %}
+                            </td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="card">
+            <p class="empty">No students enrolled yet.</p>
+        </div>
+    {% endif %}
+
+</main>
+</body>
+</html>

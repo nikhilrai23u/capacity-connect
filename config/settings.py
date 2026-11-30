@@ -37,6 +37,16 @@ render_host = os.environ.get('RENDER_EXTERNAL_HOSTNAME')
 if render_host:
     ALLOWED_HOSTS.append(render_host)
 
+# Django 4.0+ requires CSRF_TRUSTED_ORIGINS for POST form submissions.
+# The Origin header must match one of these values.
+CSRF_TRUSTED_ORIGINS = [
+    'http://127.0.0.1:8000',
+    'http://localhost:8000',
+]
+
+if render_host:
+    CSRF_TRUSTED_ORIGINS.append(f'https://{render_host}')
+
 
 # Application definition
 
@@ -49,7 +59,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'accounts',
-
+    'courses',
 ]
 
 MIDDLEWARE = [
@@ -68,8 +78,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
-        'APP_DIRS': True,
+        'DIRS': [BASE_DIR / 'templates'],        'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
@@ -149,3 +158,10 @@ MAILERS = {
         'BACKEND': 'django.core.mail.backends.console.EmailBackend',
     },
 }
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / 'media'
+
+LOGIN_URL = '/accounts/login/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/'

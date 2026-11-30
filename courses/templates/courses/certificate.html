@@ -1,0 +1,347 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Certificate | Capacity Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f5f7fb;
+            color: #1e293b;
+        }
+
+        .topbar {
+            background: #111827;
+            padding: 18px 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .brand span {
+            color: #60a5fa;
+        }
+
+        .topbar a {
+            color: #dbeafe;
+            text-decoration: none;
+            font-size: 13px;
+        }
+
+        .page {
+            padding: 45px 20px;
+        }
+
+        .heading {
+            text-align: center;
+            margin-bottom: 28px;
+        }
+
+        .heading h1 {
+            font-size: 25px;
+            margin-bottom: 8px;
+        }
+
+        .heading p {
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        .certificate {
+            max-width: 950px;
+            min-height: 590px;
+            margin: auto;
+            background: #fff;
+            padding: 18px;
+            border: 2px solid #c6a45c;
+            box-shadow: 0 10px 35px rgba(15,23,42,0.08);
+        }
+
+        .certificate-inner {
+            border: 1px solid #d9bd82;
+            min-height: 550px;
+            padding: 55px 35px;
+            text-align: center;
+            position: relative;
+        }
+
+        .certificate-brand {
+            color: #1e3a8a;
+            font-size: 17px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 35px;
+        }
+
+        .certificate-label {
+            color: #a17b35;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 16px;
+        }
+
+        .certificate h2 {
+            font-family: 'Playfair Display', serif;
+            color: #172554;
+            font-size: 43px;
+            margin-bottom: 22px;
+        }
+
+        .intro {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 17px;
+        }
+
+        .learner-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: #a17b35;
+            margin-bottom: 18px;
+        }
+
+        .course-text {
+            color: #64748b;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .course-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            color: #172554;
+            margin-bottom: 22px;
+        }
+
+        .description {
+            max-width: 620px;
+            margin: auto;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+
+        .certificate-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-top: 55px;
+            gap: 20px;
+        }
+
+        .footer-item {
+            min-width: 180px;
+            text-align: center;
+        }
+
+        .footer-line {
+            border-top: 1px solid #c6a45c;
+            padding-top: 10px;
+            color: #475569;
+            font-size: 12px;
+        }
+
+        .certificate-id {
+            color: #94a3b8;
+            font-size: 10px;
+            margin-top: 25px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .btn {
+            padding: 12px 20px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #1d4ed8;
+        }
+
+        .btn-light {
+            background: white;
+            color: #2563eb;
+            border: 1px solid #bfdbfe;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .topbar,
+            .heading,
+            .actions {
+                display: none;
+            }
+
+            .page {
+                padding: 0;
+            }
+
+            .certificate {
+                max-width: none;
+                width: 100%;
+                min-height: 0;
+                box-shadow: none;
+                page-break-inside: avoid;
+            }
+
+            @page {
+                size: landscape;
+                margin: 10mm;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .certificate-inner {
+                padding: 35px 15px;
+            }
+
+            .certificate h2 {
+                font-size: 30px;
+            }
+
+            .learner-name {
+                font-size: 25px;
+            }
+
+            .certificate-footer {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .footer-item {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="topbar">
+    <div class="brand">Capacity<span>Connect</span></div>
+
+    <a href="{% url 'learner_dashboard' %}">
+        Back to Dashboard
+    </a>
+</header>
+
+<main class="page">
+
+    <div class="heading">
+        <h1>Your Achievement</h1>
+        <p>View and print your course completion certificate.</p>
+    </div>
+
+    <section class="certificate">
+
+        <div class="certificate-inner">
+
+            <div class="certificate-brand">
+                Capacity Connect
+            </div>
+
+            <div class="certificate-label">
+                Certificate of Achievement
+            </div>
+
+            <h2>Certificate</h2>
+
+            <p class="intro">
+                This certificate is proudly presented to
+            </p>
+
+            <div class="learner-name">
+                {{ request.user.get_full_name|default:request.user.username }}
+            </div>
+
+            <p class="course-text">
+                For successfully completing the course
+            </p>
+
+            <div class="course-name">
+                {{ enrollment.course.title }}
+            </div>
+
+            <p class="description">
+                In recognition of the learner's dedication, commitment
+                and successful completion of the learning programme
+                offered through Capacity Connect.
+            </p>
+
+            <div class="certificate-footer">
+
+                <div class="footer-item">
+                    <div class="footer-line">
+                        {{ certificate.issued_at|date:"d F Y" }}<br>
+                        Date of Issue
+                    </div>
+                </div>
+
+                <div class="footer-item">
+                    <div class="footer-line">
+                        Capacity Connect<br>
+                        Learning Platform
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="certificate-id">
+                Certificate ID: {{ certificate.certificate_id }}
+            </div>
+
+        </div>
+
+    </section>
+
+    <div class="actions">
+
+        <button onclick="window.print()" class="btn">
+            Print Certificate
+        </button>
+
+        <a href="{% url 'learner_dashboard' %}" class="btn btn-light">
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</main>
+
+</body>
+</html>

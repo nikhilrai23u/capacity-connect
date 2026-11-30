@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Question | Capacity Connect</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: #f4f6fa; color: #1c2940; display: flex; }
+        .sidebar {
+            width: 250px; height: 100vh; position: fixed; background: #142442;
+            color: white; padding: 30px 20px; display: flex; flex-direction: column;
+        }
+        .brand { font-size: 20px; font-weight: 800; margin-bottom: 50px; padding-left: 10px; }
+        .brand span { color: #6c9cff; }
+        .nav-link {
+            display: block; text-decoration: none; color: #c3cee0;
+            padding: 12px 14px; margin-bottom: 6px; border-radius: 8px; font-size: 14px; transition: 0.2s;
+        }
+        .nav-link:hover { background: #263d63; color: white; }
+        .logout-form { margin-top: auto; }
+        .logout-btn {
+            width: 100%; padding: 13px; background: #263d63; color: white;
+            border: none; border-radius: 8px; font-size: 14px; cursor: pointer; font-family: inherit;
+        }
+
+        .main { margin-left: 250px; padding: 35px 45px; flex: 1; }
+        .topbar { margin-bottom: 6px; }
+        .topbar h1 { font-size: 25px; font-weight: 800; }
+        .breadcrumb { color: #8290a4; font-size: 13px; margin-bottom: 28px; }
+        .breadcrumb a { color: #315da0; text-decoration: none; }
+
+        .msgs { margin-bottom: 18px; }
+        .msg-success { background: #dcfce7; color: #166534; padding: 12px 16px; border-radius: 9px; font-size: 13px; margin-bottom:8px; }
+        .msg-error { background: #fee2e2; color: #991b1b; padding: 12px 16px; border-radius: 9px; font-size: 13px; margin-bottom:8px; }
+
+        .layout-grid { display: grid; grid-template-columns: 1fr 380px; gap: 24px; align-items: start; }
+
+        .form-card {
+            background: white; border-radius: 14px; border: 1px solid #e8edf5;
+            padding: 30px; box-shadow: 0 4px 20px rgba(20,35,65,0.04);
+        }
+        .form-card h2 { font-size: 19px; margin-bottom: 6px; }
+        .form-card .sub { color: #64748b; font-size: 13px; margin-bottom: 24px; }
+
+        .form-group { margin-bottom: 18px; }
+        label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 8px; }
+        input[type="text"], textarea {
+            width: 100%; padding: 12px 14px; border: 1px solid #dce2ec;
+            border-radius: 8px; font-family: inherit; font-size: 14px; outline: none; transition: 0.2s;
+        }
+        input:focus, textarea:focus { border-color: #4779dc; box-shadow: 0 0 0 3px rgba(71,121,220,0.1); }
+        textarea { resize: vertical; min-height: 80px; }
+
+        .options-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+        .correct-select { display: flex; gap: 8px; flex-wrap: wrap; }
+        .correct-opt {
+            padding: 10px 16px; border: 2px solid #e2e8f0; border-radius: 8px;
+            font-size: 13px; font-weight: 600; cursor: pointer; transition: 0.2s;
+        }
+        .correct-opt:has(input:checked) { border-color: #2563eb; background: #eff6ff; color: #1d4ed8; }
+        .correct-opt input { display: none; }
+
+        .form-actions { display: flex; gap: 10px; margin-top: 24px; padding-top: 20px; border-top: 1px solid #edf0f5; }
+        .btn {
+            padding: 12px 20px; border-radius: 8px; font-size: 13px; font-weight: 600;
+            cursor: pointer; border: none; font-family: inherit; text-decoration: none;
+            display: inline-flex; align-items: center; gap: 6px;
+        }
+        .btn-primary { background: #244b91; color: white; }
+        .btn-primary:hover { background: #193a75; }
+        .btn-secondary { background: #e0e7ff; color: #3730a3; }
+        .btn-secondary:hover { background: #c7d2fe; }
+        .btn-outline { background: #f0f2f6; color: #526078; }
+
+        /* Existing questions panel */
+        .panel {
+            background: white; border-radius: 14px; border: 1px solid #e8edf5;
+            padding: 24px; box-shadow: 0 4px 20px rgba(20,35,65,0.04);
+            position: sticky; top: 30px;
+        }
+        .panel h3 { font-size: 16px; margin-bottom: 16px; }
+        .q-item {
+            background: #f8fafc; border: 1px solid #edf0f5; border-radius: 9px;
+            padding: 11px 14px; margin-bottom: 9px; font-size: 13px;
+        }
+        .q-item .q-num { color: #2563eb; font-weight: 700; margin-right: 6px; }
+        .q-item .q-ans { color: #94a3b8; font-size: 11px; margin-top: 4px; }
+        .empty-qs { color: #94a3b8; font-size: 13px; }
+
+        .quiz-banner {
+            background: linear-gradient(120deg, #1e3a8a, #2563eb);
+            color: white; padding: 18px 22px; border-radius: 12px; margin-bottom: 20px;
+        }
+        .quiz-banner h3 { font-size: 16px; margin-bottom: 4px; }
+        .quiz-banner p { color: #bfdbfe; font-size: 12px; }
+
+        @media(max-width: 1000px) {
+            .layout-grid { grid-template-columns: 1fr; }
+            .panel { position: static; }
+        }
+    </style>
+</head>
+<body>
+<aside class="sidebar">
+    <div class="brand">CAPACITY <span>CONNECT</span></div>
+    <a href="{% url 'instructor_dashboard' %}" class="nav-link">Dashboard</a>
+    <a href="{% url 'manage_course' quiz.course.id %}" class="nav-link">← Back to Course</a>
+    <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+</aside>
+
+<main class="main">
+    <div class="topbar"><h1>Add Questions</h1></div>
+    <div class="breadcrumb">
+        <a href="{% url 'instructor_dashboard' %}">Dashboard</a> /
+        <a href="{% url 'manage_course' quiz.course.id %}">{{ quiz.course.title }}</a> /
+        {{ quiz.title }}
+    </div>
+
+    {% if messages %}
+        <div class="msgs">
+            {% for message in messages %}
+                <div class="{% if message.tags == 'error' %}msg-error{% else %}msg-success{% endif %}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <div class="layout-grid">
+        <!-- Question Form -->
+        <div class="form-card">
+            <div class="quiz-banner">
+                <h3>{{ quiz.title }}</h3>
+                <p>Total Marks: {{ quiz.total_marks }} &nbsp;|&nbsp; Questions added: {{ existing_questions|length }}</p>
+            </div>
+            <h2>New Question</h2>
+            <p class="sub">Fill in the question text, all 4 options, and mark the correct answer.</p>
+
+            <form method="post">
+                {% csrf_token %}
+                <div class="form-group">
+                    <label for="question_text">Question Text</label>
+                    <textarea id="question_text" name="question_text" placeholder="e.g. What is the capital of France?" required></textarea>
+                </div>
+
+                <div class="options-grid">
+                    <div class="form-group">
+                        <label for="option_a">Option A</label>
+                        <input type="text" id="option_a" name="option_a" placeholder="Option A" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="option_b">Option B</label>
+                        <input type="text" id="option_b" name="option_b" placeholder="Option B" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="option_c">Option C</label>
+                        <input type="text" id="option_c" name="option_c" placeholder="Option C" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="option_d">Option D</label>
+                        <input type="text" id="option_d" name="option_d" placeholder="Option D" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Correct Answer</label>
+                    <div class="correct-select">
+                        {% for letter in "ABCD" %}
+                            <label class="correct-opt">
+                                <input type="radio" name="correct_answer" value="{{ letter }}" required>
+                                Option {{ letter }}
+                            </label>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" name="action" value="save_add" class="btn btn-secondary">
+                        ✚ Save & Add Another
+                    </button>
+                    <button type="submit" name="action" value="save_done" class="btn btn-primary">
+                        ✓ Save & Finish
+                    </button>
+                    <a href="{% url 'manage_course' quiz.course.id %}" class="btn btn-outline">Cancel</a>
+                </div>
+            </form>
+        </div>
+
+        <!-- Existing Questions Panel -->
+        <div class="panel">
+            <h3>Questions Added ({{ existing_questions|length }})</h3>
+            {% for q in existing_questions %}
+                <div class="q-item">
+                    <span class="q-num">Q{{ forloop.counter }}.</span>
+                    {{ q.question_text|truncatechars:70 }}
+                    <div class="q-ans">Correct: Option {{ q.correct_answer }}</div>
+                </div>
+            {% empty %}
+                <p class="empty-qs">No questions yet. Add your first one!</p>
+            {% endfor %}
+        </div>
+    </div>
+</main>
+</body>
+</html>

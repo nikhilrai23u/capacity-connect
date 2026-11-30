@@ -1,0 +1,379 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Course | Capacity Connect</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #f4f6fa;
+            color: #1c2940;
+        }
+
+        .sidebar {
+            width: 250px;
+            height: 100vh;
+            position: fixed;
+            background: #142442;
+            color: white;
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .brand {
+            font-size: 21px;
+            font-weight: 800;
+            margin-bottom: 55px;
+            padding-left: 10px;
+        }
+
+        .brand span {
+            color: #6c9cff;
+        }
+
+        .nav-label {
+            color: #8293b0;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            margin: 0 10px 15px;
+        }
+
+        .nav-link {
+            display: block;
+            text-decoration: none;
+            color: #c3cee0;
+            padding: 13px 14px;
+            margin-bottom: 7px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            background: #263d63;
+            color: white;
+        }
+
+        .logout-form {
+            margin-top: auto;
+        }
+
+        .logout-btn {
+            width: 100%;
+            padding: 13px;
+            background: #263d63;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-family: inherit;
+        }
+
+        .main {
+            margin-left: 250px;
+            padding: 35px 45px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 35px;
+        }
+
+        .topbar h2 {
+            font-size: 23px;
+        }
+
+        .user-info {
+            background: white;
+            padding: 12px 18px;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .breadcrumb {
+            color: #8995a6;
+            font-size: 13px;
+            margin-bottom: 18px;
+        }
+
+        .breadcrumb a {
+            color: #315da0;
+            text-decoration: none;
+        }
+
+        .page-heading {
+            margin-bottom: 28px;
+        }
+
+        .page-heading h1 {
+            font-size: 27px;
+            margin-bottom: 9px;
+        }
+
+        .page-heading p {
+            color: #8290a4;
+            font-size: 14px;
+        }
+
+        .form-card {
+            background: white;
+            max-width: 850px;
+            padding: 35px;
+            border-radius: 14px;
+            box-shadow: 0 4px 20px rgba(20, 35, 65, 0.04);
+        }
+
+        .form-card h3 {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .form-description {
+            color: #8995a6;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #dce2ec;
+            border-radius: 8px;
+            font-family: inherit;
+            font-size: 14px;
+            outline: none;
+            transition: 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #4779dc;
+            box-shadow: 0 0 0 3px rgba(71, 121, 220, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 140px;
+        }
+
+        .hint {
+            font-size: 11px;
+            color: #929cac;
+            margin-top: 8px;
+        }
+
+        .error {
+            color: #c0392b;
+            font-size: 13px;
+            margin-top: 8px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+            padding-top: 25px;
+            border-top: 1px solid #edf0f5;
+        }
+
+        .submit-btn {
+            background: #244b91;
+            color: white;
+            padding: 13px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .submit-btn:hover {
+            background: #193a75;
+        }
+
+        .cancel-btn {
+            background: #f0f2f6;
+            color: #526078;
+            padding: 13px 24px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        @media(max-width: 700px) {
+            .sidebar {
+                position: relative;
+                width: 100%;
+                height: auto;
+            }
+
+            .brand {
+                margin-bottom: 20px;
+            }
+
+            .logout-form {
+                margin-top: 15px;
+            }
+
+            .main {
+                margin-left: 0;
+                padding: 22px;
+            }
+
+            .form-card {
+                padding: 24px;
+            }
+
+            .topbar {
+                gap: 15px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<aside class="sidebar">
+
+    <div class="brand">CAPACITY <span>CONNECT</span></div>
+
+    <div class="nav-label">INSTRUCTOR MENU</div>
+
+    <a href="{% url 'instructor_dashboard' %}" class="nav-link">
+        Dashboard
+    </a>
+
+    <a href="{% url 'create_course' %}" class="nav-link active">
+        Create Course
+    </a>
+
+    <a href="{% url 'course_catalog' %}" class="nav-link">
+        Course Catalogue
+    </a>
+
+    <form method="post" action="{% url 'logout' %}" class="logout-form">
+        {% csrf_token %}
+        <button type="submit" class="logout-btn">Logout</button>
+    </form>
+
+</aside>
+
+<main class="main">
+
+    <div class="topbar">
+        <h2>Create New Course</h2>
+
+        <div class="user-info">
+            {{ request.user.username }} · Instructor
+        </div>
+    </div>
+
+    <div class="breadcrumb">
+        <a href="{% url 'instructor_dashboard' %}">Dashboard</a>
+        / Create Course
+    </div>
+
+    <div class="page-heading">
+        <h1>Create a New Course</h1>
+        <p>Add a new learning opportunity to Capacity Connect.</p>
+    </div>
+
+    <section class="form-card">
+
+        <h3>Course Information</h3>
+        <p class="form-description">
+            Provide the basic details about your course.
+        </p>
+
+        {% if messages %}
+            {% for message in messages %}
+                <p class="hint">{{ message }}</p>
+            {% endfor %}
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <div class="form-group">
+                <label for="title">Course Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="e.g. Introduction to Python Programming"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="description">Course Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe what learners will learn in this course..."
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="duration">Duration (Hours)</label>
+                <input
+                    type="number"
+                    id="duration"
+                    name="duration"
+                    min="1"
+                    placeholder="e.g. 20"
+                    required
+                >
+                <p class="hint">Enter the estimated total learning duration in hours.</p>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="submit-btn">
+                    Create Course
+                </button>
+
+                <a href="{% url 'instructor_dashboard' %}" class="cancel-btn">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </section>
+
+</main>
+
+</body>
+</html>
