@@ -1,8 +1,11 @@
+
 from django.contrib import admin
 from .models import UserProfile
 
+
 @admin.register(UserProfile)
 class UserProfileAdmin(admin.ModelAdmin):
-    list_display = ('user', 'role', 'department')
-    list_filter = ('role', 'department')
+    list_display = ('user', 'role', 'department', 'is_approved')
+    list_filter = ('role', 'department', 'is_approved')
     search_fields = ('user__username', 'department')
+    list_editable = ('role', 'is_approved')

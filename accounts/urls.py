@@ -1,3 +1,4 @@
+
 from django.urls import path
 from . import views
 from django.contrib.auth import views as auth_views
@@ -11,5 +12,11 @@ urlpatterns = [
             template_name='registration/login.html'
         ),
         name='login'
+    ),
+
+    path(
+        'accounts/signup/',
+        views.signup,
+        name='signup'
     ),
 ]

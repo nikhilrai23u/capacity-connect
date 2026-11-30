@@ -211,24 +211,28 @@ def admin_analytics(request):
 
 # ── Instructor: Dashboard ─────────────────────────────────────────────────────
 
+
 @login_required
 def instructor_dashboard(request):
-    profile = getattr(request.user, 'userprofile', None)
+    profile = UserProfile.objects.filter(user=request.user).first()
+
     if not profile or profile.role != 'INSTRUCTOR':
         return redirect('dashboard')
 
-    instructor_courses = Course.objects.filter(
-        instructor=request.user
-    ).prefetch_related('quizzes', 'enrollments').order_by('-created_at')
+    if not profile.is_approved:
+        messages.error(
+            request,
+            'Your instructor account is awaiting admin approval.'
+        )
+        return redirect('dashboard')
 
-    total_students = Enrollment.objects.filter(
-        course__instructor=request.user
-    ).values('learner').distinct().count()
+    courses = Course.objects.filter(instructor=request.user)
 
-    return render(request, 'courses/instructor_dashboard.html', {
-        'courses': instructor_courses,
-        'total_students': total_students,
-    })
+    return render(
+        request,
+        'courses/instructor_dashboard.html',
+        {'courses': courses}
+    )
 
 
 # ── Instructor: Create Course ─────────────────────────────────────────────────

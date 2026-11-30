@@ -25,5 +25,7 @@ class UserProfile(models.Model):
         blank=True
     )
 
+    is_approved = models.BooleanField(default=True)
+
     def __str__(self):
         return f"{self.user.username} - {self.role}"

@@ -183,10 +183,16 @@
             <p class="subtitle">Sign in to access your learning dashboard.</p>
 
             {% if form.errors %}
-                <div class="error">
-                    Invalid username or password. Please try again.
-                </div>
-            {% endif %}
+            <div class="error">
+                {{ form.non_field_errors }}
+            </div>
+        {% endif %}
+
+        {% if messages %}
+            {% for message in messages %}
+                <div class="error">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
 
             <form method="post" action="{% url 'login' %}">
                 {% csrf_token %}
@@ -216,6 +222,11 @@
 
                 <button type="submit">Sign In</button>
             </form>
+
+            <p style="text-align:center; margin-top:20px;">
+                Don't have an account?
+                <a href="{% url 'signup' %}">Create Account</a>
+            </p>
 
             <div class="footer">
                 © 2026 Capacity Connect. All rights reserved.
